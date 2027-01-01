@@ -1,36 +1,18 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JAMB Quiz</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-body{font-family:Arial;padding:20px;background:#111;color:#fff}
-button{display:block;width:100%;padding:15px;margin:10px 0;font-size:16px;border-radius:10px;border:0}
-</style>
-</head>
-<body>
-<h2>JAMB Quiz</h2>
-<p id="q"></p>
-<div id="options"></div>
-<p id="score"></p>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://telegram.org/js/telegram-web-app.js"></script><style>body{font-family:sans-serif;padding:20px;background:#f5f5f5}button{display:block;width:100%;padding:15px;margin:10px 0;font-size:18px;border:0;border-radius:10px;background:#2481cc;color:white}.opt{background:white;color:black;border:1px solid #ccc}</style></head><body>
+<h2>JAMB Quiz</h2><div id="app"></div>
 <script>
-let questions=[
-{q:"2 + 2 x 3 = ?",o:["12","8","10","6"],a:1},
-{q:"Capital of Nigeria?",o:["Lagos","Abuja","Ibadan","Kano"],a:1},
-{q:"H2O na wetin?",o:["Salt","Oxygen","Water","Acid"],a:2}
-];
-let i=0,score=0;
-function show(){
- if(i>=questions.length){document.body.innerHTML="<h2>Done!</h2><p>Score: "+score+"/"+questions.length+"</p>";return;}
- document.getElementById("q").innerText=questions[i].q;
- let html="";
- questions[i].o.forEach((opt,n)=>{html+="<button onclick='ans("+n+")'>"+opt+"</button>"});
- document.getElementById("options").innerHTML=html;
- document.getElementById("score").innerText="Score: "+score;
-}
-function ans(n){if(n===questions[i].a)score++;i++;show();}
-show();
-</script>
-</body>
-</html>
+Telegram.WebApp.ready();
+const data={
+English:[["Choose correct: She ___ to school daily.",["go","goes","gone","going"],1],["Synonym of happy?",["sad","joyful","angry","tired"],1]],
+Maths:[["2+3x4 = ?",["20","14","24","10"],1],["Square root of 144?",["11","12","14","16"],1]],
+Biology:[["Powerhouse of cell?",["Nucleus","Ribosome","Mitochondria","Golgi"],2],["Photosynthesis occurs in?",["Root","Leaf","Stem","Flower"],1]],
+Chemistry:[["Chemical symbol for water?",["CO2","O2","H2O","NaCl"],2],["pH of acid is?",["Less than 7","7","Above 7","14"],0]]
+};
+let qs=[],i=0,score=0;
+function home(){app.innerHTML="<p>Choose subject:</p>"+Object.keys(data).map(s=>`<button onclick="start('${s}')">${s}</button>`).join("")}
+function start(s){qs=data[s];i=0;score=0;show()}
+function show(){if(i>=qs.length){app.innerHTML=`<h3>Score: ${score}/${qs.length}</h3><button onclick="home()">Choose Another Subject</button>`;return}
+let q=qs[i];app.innerHTML=`<p>Question ${i+1}/${qs.length}</p><h3>${q[0]}</h3>`+q[1].map((o,n)=>`<button class="opt" onclick="ans(${n})">${o}</button>`).join("")}
+function ans(n){if(n==qs[i][2])score++;i++;show()}
+home();
+</script></body></html>
