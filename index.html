@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Quiz</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{font-family:Arial;padding:20px;background:#111;color:#fff}
+button{display:block;width:100%;padding:15px;margin:10px 0;font-size:16px;border-radius:10px;border:0}
+</style>
+</head>
+<body>
+<h2>JAMB Quiz</h2>
+<p id="q"></p>
+<div id="options"></div>
+<p id="score"></p>
+<script>
+let questions=[
+{q:"2 + 2 x 3 = ?",o:["12","8","10","6"],a:1},
+{q:"Capital of Nigeria?",o:["Lagos","Abuja","Ibadan","Kano"],a:1},
+{q:"H2O na wetin?",o:["Salt","Oxygen","Water","Acid"],a:2}
+];
+let i=0,score=0;
+function show(){
+ if(i>=questions.length){document.body.innerHTML="<h2>Done!</h2><p>Score: "+score+"/"+questions.length+"</p>";return;}
+ document.getElementById("q").innerText=questions[i].q;
+ let html="";
+ questions[i].o.forEach((opt,n)=>{html+="<button onclick='ans("+n+")'>"+opt+"</button>"});
+ document.getElementById("options").innerHTML=html;
+ document.getElementById("score").innerText="Score: "+score;
+}
+function ans(n){if(n===questions[i].a)score++;i++;show();}
+show();
+</script>
+</body>
+</html>
